@@ -15,12 +15,12 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.2",
+    "@playwright/test": "^1.66.0",
     "typescript": "~7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.3",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@noble/ciphers": "^2.4.0"
+    "@noble/ciphers": "^2.5.0"
   }
 }
