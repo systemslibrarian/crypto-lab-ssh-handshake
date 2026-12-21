@@ -1,0 +1,26 @@
+{
+  "checkedUtc": "2026-12-21T12:54:35.828918+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC4253",
+      "crossrefDoi": "10.17487/rfc4253",
+      "title": "The Secure Shell (SSH) Transport Layer Protocol",
+      "authors": [
+        "T. Ylonen"
+      ],
+      "year": 2006,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc4253",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC4253",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc4253.txt",
+      "catalogId": "CL21395",
+      "catalogRowAtCheck": 46195,
+      "editors": [
+        "C. Lonvick"
+      ],
+      "bylineNote": "Official editor retained separately; Crossref author metadata omits this editor.",
+      "citation": "T. Ylonen, C. Lonvick (ed.). The Secure Shell (SSH) Transport Layer Protocol. RFC 4253, 2006."
+    }
+  ]
+}

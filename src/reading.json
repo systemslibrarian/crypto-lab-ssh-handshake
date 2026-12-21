@@ -1,0 +1,10 @@
+[
+  {
+    "citation": "T. Ylonen, C. Lonvick (ed.). The Secure Shell (SSH) Transport Layer Protocol. RFC 4253, 2006.",
+    "doi": "10.17487/RFC4253",
+    "catalogId": "CL21395",
+    "checkedUtc": "2026-12-21",
+    "label": "SSH transport specification",
+    "note": "The transport protocol reference for key exchange, exchange hashes and server authentication."
+  }
+]
