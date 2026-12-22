@@ -161,6 +161,9 @@
     <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
     <ul role="list">
       <li role="listitem"><strong>SSH transport specification.</strong> T. Ylonen, C. Lonvick (ed.). The Secure Shell (SSH) Transport Layer Protocol. RFC 4253, 2006. <a href="https://doi.org/10.17487/RFC4253" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC4253</a>. The transport protocol reference for key exchange, exchange hashes and server authentication.</li>
+      <li role="listitem"><strong>X25519 key-agreement function.</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. The X25519 function specification for the handshake model’s primary ephemeral key agreement. It is a primitive reference; the page’s compact JSON transcript is not the SSH wire format.</li>
+      <li role="listitem"><strong>Ed25519 host-signature function.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. Defines Ed25519, the primary host-signature function in the model. Host-key pinning and the signed exchange transcript remain separate protocol and trust-policy concerns.</li>
+      <li role="listitem"><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The SHA-2 specification for the SHA-256 digests and fingerprints displayed by the handshake model. A matching fingerprint is useful only with the intended host-key trust policy.</li>
     </ul>
   </section>
 

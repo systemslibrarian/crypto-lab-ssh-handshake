@@ -139,6 +139,9 @@ A visible dated comparison links [OpenSSH release notes](https://www.openssh.org
 <!-- BEGIN GENERATED FURTHER READING -->
 
 - **SSH transport specification.** T. Ylonen, C. Lonvick (ed.). The Secure Shell (SSH) Transport Layer Protocol. RFC 4253, 2006. [doi:10.17487/RFC4253](https://doi.org/10.17487/RFC4253). The transport protocol reference for key exchange, exchange hashes and server authentication.
+- **X25519 key-agreement function.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The X25519 function specification for the handshake model’s primary ephemeral key agreement. It is a primitive reference; the page’s compact JSON transcript is not the SSH wire format.
+- **Ed25519 host-signature function.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). Defines Ed25519, the primary host-signature function in the model. Host-key pinning and the signed exchange transcript remain separate protocol and trust-policy concerns.
+- **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The SHA-2 specification for the SHA-256 digests and fingerprints displayed by the handshake model. A matching fingerprint is useful only with the intended host-key trust policy.
 
 <!-- END GENERATED FURTHER READING -->
 
