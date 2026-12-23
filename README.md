@@ -89,14 +89,6 @@ before running the mutation script; it refuses to mutate uncommitted source.
 The deployment workflow runs this gate after the full browser suite and before
 uploading the restored production bundle.
 
-## Related Demos
-
-- [crypto-lab-pki-chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/) — hierarchical X.509 CA trust, the centralized counterpart to SSH's TOFU model.
-- [crypto-lab-web-of-trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/) — PGP/OpenPGP decentralized trust graphs, the third trust model SSH is compared against.
-- [crypto-lab-noise-pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/) — the Noise/WireGuard handshake patterns that share SSH's ephemeral-KEX shape.
-- [crypto-lab-ed25519-forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) — Ed25519/EdDSA signatures, the algorithm signing the SSH exchange hash.
-- [crypto-lab-x3dh-wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/) — X3DH ephemeral key agreement from the Signal protocol.
-
 ## Exhibits
 
 1. **Start the server** generates a real host keypair in your browser and shows its `SHA256:` fingerprint. The two second-order trust-bootstrap mechanisms—SSHFP with a DNSSEC toggle and an OpenSSH host CA—live behind an optional progressive-disclosure gate so plain TOFU lands first.
@@ -138,11 +130,29 @@ A visible dated comparison links [OpenSSH release notes](https://www.openssh.org
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **SSH transport specification.** T. Ylonen, C. Lonvick (ed.). The Secure Shell (SSH) Transport Layer Protocol. RFC 4253, 2006. [doi:10.17487/RFC4253](https://doi.org/10.17487/RFC4253). The transport protocol reference for key exchange, exchange hashes and server authentication.
 - **X25519 key-agreement function.** A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. [doi:10.17487/RFC7748](https://doi.org/10.17487/RFC7748). The X25519 function specification for the handshake model’s primary ephemeral key agreement. It is a primitive reference; the page’s compact JSON transcript is not the SSH wire format.
 - **Ed25519 host-signature function.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). Defines Ed25519, the primary host-signature function in the model. Host-key pinning and the signed exchange transcript remain separate protocol and trust-policy concerns.
 - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The SHA-2 specification for the SHA-256 digests and fingerprints displayed by the handshake model. A matching fingerprint is useful only with the intended host-key trust policy.
+- **Security proof for SSH’s signed Diffie–Hellman handshake.** F. Bergsma, B. Dowling, F. Kohlar, J. Schwenk, D. Stebila. Multi-Ciphersuite Security of the Secure Shell (SSH) Protocol. Proceedings of the 2014 ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 369–381, 2014. [doi:10.1145/2660267.2660286](https://doi.org/10.1145/2660267.2660286). Proves that SSH’s signed-Diffie–Hellman ciphersuites, an ephemeral key exchange authenticated by the host key’s signature as in Section 2, are secure authenticated and confidential channel establishment (ACCE) protocols, and that they stay secure when a server uses the same signing key with several ciphersuites.
+- **Transcript collision attacks on handshake signatures.** K. Bhargavan, G. Leurent. Transcript Collision Attacks: Breaking Authentication in TLS, IKE, and SSH. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016. [doi:10.14722/ndss.2016.23418](https://doi.org/10.14722/ndss.2016.23418). Debunks the argument that hashes inside key-exchange transcripts need only second-preimage resistance: collisions in weak hash constructions give almost-practical impersonation and downgrade attacks on SSH-2. Section 2’s exchange-hash exercise shows the binding between the hashed handshake fields and the host signature that such a collision would undo.
+- **Plaintext-recovery attack on SSH in CBC mode.** M. R. Albrecht, K. G. Paterson, G. J. Watson. Plaintext Recovery Attacks against SSH. 2009 IEEE Symposium on Security and Privacy, pp. 16–26, 2009. [doi:10.1109/sp.2009.5](https://doi.org/10.1109/sp.2009.5). Recovers 14 bits of plaintext from an arbitrary ciphertext block with probability 2⁻¹⁴, and 32 bits with probability 2⁻¹⁸, from OpenSSH running a 128-bit block cipher in CBC mode, and explains why the security proofs for SSH of the time did not cover it. Section 4’s APW exhibit runs this attack and two defences that stop it.
+- **Terrapin prefix-truncation attack.** F. Bäumer, M. Brinkmann, J. Schwenk. Terrapin Attack: Breaking SSH Channel Integrity By Sequence Number Manipulation. 33rd USENIX Security Symposium (USENIX Security 2024), USENIX Association, pp. 7463–7480, 2024. [USENIX Security 2024 paper page](https://www.usenix.org/conference/usenixsecurity24/presentation/b%C3%A4umer). Shows that packets at the start of SSH’s encrypted channel can be deleted without the client or server noticing, and uses this to break SSH extension negotiation (RFC 8308). Its two root causes, optional handshake messages that are not authenticated and sequence numbers that are not reset when encryption keys take effect, are what Section 4’s Terrapin exhibit and its strict-kex defence show.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [PKI Chain](https://systemslibrarian.github.io/crypto-lab-pki-chain/)
+- [Web of Trust](https://systemslibrarian.github.io/crypto-lab-web-of-trust/)
+- [Noise Pipe](https://systemslibrarian.github.io/crypto-lab-noise-pipe/)
+- [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/)
+- [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/)
+
+<!-- END GENERATED RELATED DEMOS -->

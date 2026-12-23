@@ -78,6 +78,57 @@
       "checkedUtc": "2026-12-22T01:48:06.025939+00:00",
       "catalogRowAtCheck": 43654,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1145/2660267.2660286",
+      "title": "Multi-Ciphersuite Security of the Secure Shell (SSH) Protocol",
+      "authors": [
+        "Florian Bergsma",
+        "Benjamin Dowling",
+        "Florian Kohlar",
+        "Jörg Schwenk",
+        "Douglas Stebila"
+      ],
+      "year": 2014,
+      "venue": "Proceedings of the 2014 ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "369–381",
+      "catalogId": "EP2013-0813",
+      "citation": "F. Bergsma, B. Dowling, F. Kohlar, J. Schwenk, D. Stebila. Multi-Ciphersuite Security of the Secure Shell (SSH) Protocol. Proceedings of the 2014 ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 369–381, 2014.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2660267.2660286",
+      "catalogIdentityStatus": "Title and first author match the Master Catalog row. The catalog dates the row 2013, the year of its ePrint version (2013/813); OpenAlex and the catalog's own venue date the published CCS paper 2014, which is cited."
+    },
+    {
+      "doi": "10.14722/ndss.2016.23418",
+      "title": "Transcript Collision Attacks: Breaking Authentication in TLS, IKE, and SSH",
+      "authors": [
+        "Karthikeyan Bhargavan",
+        "Gaëtan Leurent"
+      ],
+      "year": 2016,
+      "venue": "Network and Distributed System Security Symposium (NDSS)",
+      "catalogId": "CL11571",
+      "citation": "K. Bhargavan, G. Leurent. Transcript Collision Attacks: Breaking Authentication in TLS, IKE, and SSH. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.14722/ndss.2016.23418",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row."
+    },
+    {
+      "doi": "10.1109/sp.2009.5",
+      "title": "Plaintext Recovery Attacks against SSH",
+      "authors": [
+        "Martin R. Albrecht",
+        "Kenneth G. Paterson",
+        "Gaven J. Watson"
+      ],
+      "year": 2009,
+      "venue": "2009 IEEE Symposium on Security and Privacy",
+      "pages": "16–26",
+      "catalogId": "CL27598",
+      "citation": "M. R. Albrecht, K. G. Paterson, G. J. Watson. Plaintext Recovery Attacks against SSH. 2009 IEEE Symposium on Security and Privacy, pp. 16–26, 2009.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2009.5",
+      "catalogIdentityStatus": "Title, year and first author match the Master Catalog row."
     }
   ],
   "catalogSelection": {

@@ -30,5 +30,40 @@
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-22",
     "note": "The SHA-2 specification for the SHA-256 digests and fingerprints displayed by the handshake model. A matching fingerprint is useful only with the intended host-key trust policy."
+  },
+  {
+    "label": "Security proof for SSH’s signed Diffie–Hellman handshake",
+    "citation": "F. Bergsma, B. Dowling, F. Kohlar, J. Schwenk, D. Stebila. Multi-Ciphersuite Security of the Secure Shell (SSH) Protocol. Proceedings of the 2014 ACM SIGSAC Conference on Computer and Communications Security (CCS), pp. 369–381, 2014.",
+    "doi": "10.1145/2660267.2660286",
+    "catalogId": "EP2013-0813",
+    "checkedUtc": "2026-12-23",
+    "note": "Proves that SSH’s signed-Diffie–Hellman ciphersuites, an ephemeral key exchange authenticated by the host key’s signature as in Section 2, are secure authenticated and confidential channel establishment (ACCE) protocols, and that they stay secure when a server uses the same signing key with several ciphersuites."
+  },
+  {
+    "label": "Transcript collision attacks on handshake signatures",
+    "citation": "K. Bhargavan, G. Leurent. Transcript Collision Attacks: Breaking Authentication in TLS, IKE, and SSH. Network and Distributed System Security Symposium (NDSS), Internet Society, 2016.",
+    "doi": "10.14722/ndss.2016.23418",
+    "catalogId": "CL11571",
+    "checkedUtc": "2026-12-23",
+    "note": "Debunks the argument that hashes inside key-exchange transcripts need only second-preimage resistance: collisions in weak hash constructions give almost-practical impersonation and downgrade attacks on SSH-2. Section 2’s exchange-hash exercise shows the binding between the hashed handshake fields and the host signature that such a collision would undo."
+  },
+  {
+    "label": "Plaintext-recovery attack on SSH in CBC mode",
+    "citation": "M. R. Albrecht, K. G. Paterson, G. J. Watson. Plaintext Recovery Attacks against SSH. 2009 IEEE Symposium on Security and Privacy, pp. 16–26, 2009.",
+    "doi": "10.1109/sp.2009.5",
+    "catalogId": "CL27598",
+    "checkedUtc": "2026-12-23",
+    "note": "Recovers 14 bits of plaintext from an arbitrary ciphertext block with probability 2⁻¹⁴, and 32 bits with probability 2⁻¹⁸, from OpenSSH running a 128-bit block cipher in CBC mode, and explains why the security proofs for SSH of the time did not cover it. Section 4’s APW exhibit runs this attack and two defences that stop it."
+  },
+  {
+    "label": "Terrapin prefix-truncation attack",
+    "citation": "F. Bäumer, M. Brinkmann, J. Schwenk. Terrapin Attack: Breaking SSH Channel Integrity By Sequence Number Manipulation. 33rd USENIX Security Symposium (USENIX Security 2024), USENIX Association, pp. 7463–7480, 2024.",
+    "doi": null,
+    "officialSource": "https://www.usenix.org/conference/usenixsecurity24/presentation/b%C3%A4umer",
+    "linkLabel": "USENIX Security 2024 paper page",
+    "noDoiReason": "USENIX publishes its Security Symposium papers open access without DOIs; OpenAlex (W4390057300) lists this page as the paper's landing page.",
+    "catalogId": "CL1617",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that packets at the start of SSH’s encrypted channel can be deleted without the client or server noticing, and uses this to break SSH extension negotiation (RFC 8308). Its two root causes, optional handshake messages that are not authenticated and sequence numbers that are not reset when encryption keys take effect, are what Section 4’s Terrapin exhibit and its strict-kex defence show."
   }
 ]
