@@ -114,12 +114,6 @@ npm run test:e2e   # playwright — teaching flows + WCAG a11y gate (needs `npx 
 
 No environment variables, no API keys, no servers. Everything runs client-side in the browser. The existing engine in `src/engine.ts` remains the compact teaching path: its exchange hash covers the host name, host key, both ephemerals, and shared secret, and its helpers re-run the same SHA-256 and signature verification for the binding exhibit. The isolated `src/bpp/` path builds RFC 4253 §8’s exact H field shape—V_C, V_S, I_C, I_S, K_S, Q_C, Q_S, K—and demonstrates that optional IGNORE messages and implicit sequence numbers are not among those fields. It uses Web Crypto for X25519, Ed25519, HMAC-SHA-256, and AES-CTR; `@noble/ciphers` supplies raw no-padding AES-CBC plus the 64-bit-nonce ChaCha20 and Poly1305 primitives Web Crypto lacks. The StrictHostKeyChecking policy, SSHFP registry, host CA, and transcript capture continue to sit on top of the original engine without changing its cryptographic logic.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
 ## OpenSSH deployment context
 
 A visible dated comparison links [OpenSSH release notes](https://www.openssh.org/releasenotes.html) and [PQ guidance](https://www.openssh.org/pq.html), separates PQ key exchange, host signatures and trust bootstrap, and keeps the lab’s classical JSON-model engine explicit.
@@ -156,3 +150,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [X3DH Wire](https://systemslibrarian.github.io/crypto-lab-x3dh-wire/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

@@ -89,10 +89,7 @@ async function ensureServer(state: AppState): Promise<SshServer> {
 
 // ---------- 1. Hero ----------------------------------------------------------
 
-function renderHero(): DocumentFragment {
-	const frag = document.createDocumentFragment();
-	const { kex, sig } = algoNames();
-
+function renderHero(): HTMLElement {
 	const hero = el('header', 'cl-hero');
 	hero.innerHTML = `
 		<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">🌙</button>
@@ -106,17 +103,71 @@ function renderHero(): DocumentFragment {
 			<p class="cl-hero-why-text">SSH has no CA: the first connection is a leap of faith, and a MITM there pins itself instead of the real host. Knowing what TOFU catches — and what SSHFP or @cert-authority add — is the difference between real server authentication and a false sense of it.</p>
 		</aside>
 	`;
-	frag.appendChild(hero);
+	return hero;
+}
 
+// ---------- Exhibit strip ---------------------------------------------------
+
+// The fleet's jump menu: one numbered cell per section, in page order. The
+// numbers are aria-hidden so each link is named by its section title alone.
+const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
+	{ id: 'setup', title: 'Start the server' },
+	{ id: 'connect', title: 'Connect' },
+	{ id: 'scenarios', title: 'Break it (and recover)' },
+	{ id: 'packet-layer', title: 'After the handshake: the packet layer' },
+	{ id: 'models', title: 'Three trust models' },
+	{ id: 'realworld', title: 'In the real world' },
+	{ id: 'scope', title: 'Scope &amp; provenance' },
+];
+
+function renderExhibitStrip(): HTMLElement {
+	const nav = el('nav', 'exhibit-strip');
+	nav.setAttribute('aria-label', 'Exhibits');
+	nav.innerHTML = `<ol role="list">${EXHIBITS.map(
+		(x, i) =>
+			`<li><a class="exhibit-strip-item" href="#${x.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${x.title}</a></li>`,
+	).join('')}</ol>`;
+	return nav;
+}
+
+// Marks the strip link of the section being read with aria-current, so the
+// strip underlines it in the accent colour.
+function trackCurrentExhibit(strip: HTMLElement): void {
+	const links = [...strip.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item')];
+	let queued = false;
+	const update = (): void => {
+		queued = false;
+		const line = 120;
+		let current: HTMLAnchorElement | null = null;
+		for (const link of links) {
+			const target = document.getElementById(link.hash.slice(1));
+			if (target && target.getBoundingClientRect().top <= line) current = link;
+		}
+		for (const link of links) {
+			if (link === current) link.setAttribute('aria-current', 'true');
+			else link.removeAttribute('aria-current');
+		}
+	};
+	const schedule = (): void => {
+		if (queued) return;
+		queued = true;
+		requestAnimationFrame(update);
+	};
+	addEventListener('scroll', schedule, { passive: true });
+	addEventListener('resize', schedule);
+	addEventListener('hashchange', schedule);
+	schedule();
+}
+
+function renderGlance(): HTMLElement {
+	const { kex, sig } = algoNames();
 	const glance = el('section', 'hero-metric-card');
 	glance.innerHTML = `
 		<p class="hero-metric-label">At a glance</p>
 		<p class="hero-metric-value">Real ${kex} + ${sig} · forward-secret handshake · trust on first use</p>
 		<p class="hero-metric-note">Every step in this demo is a real cryptographic operation: ephemeral key agreement, exchange-hash binding, host signature, fingerprint compare. TOFU is a policy on top of that real crypto, not a substitute for it.</p>
 	`;
-	frag.appendChild(glance);
-
-	return frag;
+	return glance;
 }
 
 // ---------- 2. Start the server ---------------------------------------------
@@ -1895,6 +1946,7 @@ function renderRealWorldSection(): HTMLElement {
 function renderScopeSection(): HTMLElement {
 	const section = el('section', 'lab-section');
 	section.id = 'scope';
+	const reviewed = '2026-06';
 	section.setAttribute('aria-labelledby', 'scope-heading');
 
 	const scopeCards = SCOPE.map(
@@ -1946,16 +1998,6 @@ function renderScopeSection(): HTMLElement {
 		</div>
 		<h3 class="ssh-section-h">References</h3>
 		<ul class="citation-list">${citationItems}</ul>
-	`;
-	return section;
-}
-
-// ---------- 7. Footer (scripture) -------------------------------------------
-
-function renderFooter(): HTMLElement {
-	const footer = el('footer', 'lab-section');
-	const reviewed = '2026-06';
-	footer.innerHTML = `
 		<div class="footer-meta">
 			<div class="footer-meta-item">
 				<p class="hero-metric-label">Last reviewed</p>
@@ -1966,15 +2008,8 @@ function renderFooter(): HTMLElement {
 				<p class="panel-copy">Educational model. The handshake crypto and focused Section 4 packet computations are real; the trust logic mirrors OpenSSH known_hosts. This is not a general SSH implementation or negotiation stack—use OpenSSH or a vetted library for production.</p>
 			</div>
 		</div>
-		<p class="related-demos">Related demos:
-			<a href="https://systemslibrarian.github.io/crypto-lab-pki-chain/">pki-chain</a> ·
-			<a href="https://systemslibrarian.github.io/crypto-lab-web-of-trust/">web-of-trust</a> ·
-			<a href="https://systemslibrarian.github.io/crypto-lab-noise-pipe/">noise-pipe</a> ·
-			<a href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/">ed25519-forge</a> ·
-			<a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/">x3dh-wire</a></p>
-		<p class="scripture">"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31</p>
 	`;
-	return footer;
+	return section;
 }
 
 // ---------- mountApp ---------------------------------------------------------
@@ -2003,7 +2038,12 @@ export function mountApp(root: HTMLDivElement): void {
 	const shell = el('main', 'page-shell');
 	shell.id = 'playground-heading';
 
+	// As in Hidden Bit: the hero, the lab's intro card, then the exhibit strip
+	// directly above the first exhibit.
+	const strip = renderExhibitStrip();
 	shell.appendChild(renderHero());
+	shell.appendChild(renderGlance());
+	shell.appendChild(strip);
 	shell.appendChild(renderSetupSection(state));
 	shell.appendChild(renderConnectSection(state));
 	shell.appendChild(renderScenariosSection(state));
@@ -2011,10 +2051,6 @@ export function mountApp(root: HTMLDivElement): void {
 	shell.appendChild(renderConceptsSection());
 	shell.appendChild(renderRealWorldSection());
 	shell.appendChild(renderScopeSection());
-
-	// The page footer sits outside <main> so it is a real contentinfo landmark.
-	const pageFooter = renderFooter();
-	pageFooter.classList.add('page-footer');
 
 	// Deep-link: ?scenario=<id> auto-triggers a scenario after the page mounts.
 	// Server is auto-started so the linked scenario can actually run.
@@ -2072,5 +2108,8 @@ export function mountApp(root: HTMLDivElement): void {
 		);
 	});
 
-	root.replaceChildren(shell, pageFooter);
+	// Further reading, Related demos and the scripture footer follow #app in
+	// index.html, outside <main>, in the same .page-column.
+	root.replaceChildren(shell);
+	trackCurrentExhibit(strip);
 }
