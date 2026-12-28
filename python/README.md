@@ -45,6 +45,8 @@ When the client asks the user in the mode `ask`, the user compares the fingerpri
 record in DNS. The user says yes when they are the same, and no when they are different. The record
 has no DNSSEC. At the start it holds the fingerprint of the server's key.
 
+In this lab the client pins no key when the host signature is wrong.
+
 `predict(scenario)` must return a list of six answers, one for each connection, in this order:
 
 | Answer | What the client does |

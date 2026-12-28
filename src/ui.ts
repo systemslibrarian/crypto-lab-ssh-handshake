@@ -1378,7 +1378,7 @@ function decisionBanner(result: ConnectResult): string {
 		return `
 			<div class="ssh-warning ssh-warning--pending">
 				<p class="ssh-warning-title">The authenticity of host “${HOST_NAME}” can’t be established.</p>
-				<p class="ssh-warning-body">No fingerprint is on file for this host. Real ssh would print the fingerprint and ask <em>Are you sure you want to continue connecting (yes/no/[fingerprint])?</em> — this demo says yes for you. From here on, this fingerprint is the trusted identity for <code>${HOST_NAME}</code>. <strong>If you skipped out-of-band verification on first contact, this could be a MITM.</strong></p>
+				<p class="ssh-warning-body">No fingerprint was on file for this host. In the mode <code>ask</code>, real ssh prints the fingerprint and asks <em>Are you sure you want to continue connecting (yes/no/[fingerprint])?</em> The modes <code>accept-new</code> and <code>no</code> pin a new key without asking. From here on, this fingerprint is the trusted identity for <code>${HOST_NAME}</code>. <strong>If you skipped out-of-band verification on first contact, this could be a MITM.</strong></p>
 			</div>
 		`;
 	}
@@ -1546,7 +1546,8 @@ async function scenarioTamper(state: AppState, output: HTMLElement): Promise<voi
 		},
 	};
 	const tap = tapResponder(HOST_NAME, tampered, algoNames());
-	const result = await state.client.connect(HOST_NAME, tap);
+	// Through the policy wrapper: the engine alone would keep the pin of a refused first contact.
+	const { result } = await connectWithPolicy(state.client, HOST_NAME, tap, 'accept-new');
 	output.innerHTML = renderScenarioResult(result, 'Attack · Tampered host signature', null, 'tamper')
 		+ renderTranscript(tap.transcript, result);
 	state.logScenario(

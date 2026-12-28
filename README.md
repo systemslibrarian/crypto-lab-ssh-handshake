@@ -33,7 +33,7 @@ A game is won only when all answers agree with the lab. The lab computes no outc
 | Program | Predicted wins | Why |
 | --- | --- | --- |
 | The worked solution | every game | It follows which key is pinned, also when this is the key of the attacker. |
-| The starter, which answers `connected` for everything | none | In every game at least one connection is refused and one is restricted. |
+| The starter, which answers `refused` for everything | none | In every game at least two connections connect and one is restricted. |
 | A program that thinks the pinned key is always the key of the real server | none | In every game this belief gives at least one wrong answer. |
 | The best fixed list of words | about 1 in 100 or fewer | There are 214 possible lists. In 6,000 draws the most common one came 45 times. |
 

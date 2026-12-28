@@ -26,7 +26,7 @@ export function mountSshHandshakeChallenge(panel: HTMLElement): void {
       card: {
         construction:
           'Every connection is the handshake from section 2. The known_hosts file is empty at the start. "rotate_host_key" gives the server a new host key, and the operator publishes the new fingerprint in the SSHFP record. "spoof_dns" replaces this record with the fingerprint of the attacker, because the record has no DNSSEC. "remove_pin" is ssh-keygen -R. When the mode "ask" leads to a question, the user says yes exactly when the fingerprint is the one in the SSHFP record.',
-        game: 'On a "clean" network the server answers. With "mitm" the attacker answers with its own host key, always the same one, and signs correctly with it. With "tampered_signature" the server answers, but the attacker changes the host signature on the way.',
+        game: 'On a "clean" network the server answers. With "mitm" the attacker answers with its own host key, always the same one, and signs correctly with it. With "tampered_signature" the server answers, but the attacker changes the host signature on the way. In this lab the client pins no key when the signature is wrong.',
         budget: 'Reading the events is free, and you may do it up to 8 times. You get one list of answers per game.',
         predict:
           'Suppose that the very first connection reaches the attacker, and the mode is "accept-new". Before you run anything, decide what the client does when the real server answers the next time.',
