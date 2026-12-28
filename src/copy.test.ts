@@ -82,3 +82,11 @@ describe('SSHFP numbers are credited to the RFC that registered them', () => {
 		expect(data).toContain('https://www.rfc-editor.org/rfc/rfc6594');
 	});
 });
+
+describe('placeholders in angle brackets reach the reader', () => {
+	it('data.ts escapes them, because the page inserts its texts as HTML', () => {
+		const tags = [...data.replace(/^\s*\/\/.*$/gm, '').matchAll(/<\/?([a-z][\w -]*)>/gi)].map((m) => m[1]);
+		expect(tags.filter((t) => !['code', 'strong', 'em'].includes(t))).toEqual([]);
+		expect(data).toContain('SHA256:&lt;base64&gt;');
+	});
+});

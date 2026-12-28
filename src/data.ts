@@ -287,12 +287,12 @@ export const OPENSSH_CROSSWALK: CrosswalkRow[] = [
 	{
 		demo: 'Host fingerprint badge in section 1',
 		openssh: 'ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub',
-		notes: 'Both render SHA256:<base64> of the host public key blob.',
+		notes: 'Both render SHA256:&lt;base64&gt; of the host public key blob.',
 	},
 	{
 		demo: 'The known_hosts (file format) panel',
 		openssh: '~/.ssh/known_hosts',
-		notes: 'One line per host+algorithm: <hostname> <keytype> <base64-key>. The demo synthesises one active line plus an illustrative multi-key panel.',
+		notes: 'One line per host+algorithm: &lt;hostname&gt; &lt;keytype&gt; &lt;base64-key&gt;. The demo synthesises one active line plus an illustrative multi-key panel.',
 	},
 	{
 		demo: 'ssh-keygen -F server.example.com button',
@@ -307,7 +307,7 @@ export const OPENSSH_CROSSWALK: CrosswalkRow[] = [
 	{
 		demo: 'First-contact prompt (ask mode)',
 		openssh: 'ssh user@server.example.com',
-		notes: 'OpenSSH prints "The authenticity of host \'server.example.com\' can\'t be established. <type> key fingerprint is SHA256:… Are you sure you want to continue connecting (yes/no/[fingerprint])?".',
+		notes: 'OpenSSH prints "The authenticity of host \'server.example.com\' can\'t be established. &lt;type&gt; key fingerprint is SHA256:… Are you sure you want to continue connecting (yes/no/[fingerprint])?".',
 	},
 	{
 		demo: 'Discover the host key without connecting',
@@ -355,7 +355,7 @@ export const REAL_WORLD: RealWorldCard[] = [
 	},
 	{
 		title: 'SHA256: fingerprints',
-		body: 'OpenSSH prints host keys as "SHA256:<base64 hash>" — the same format this demo uses. The older "MD5:aa:bb:cc:…" colon-hex form is still around in legacy docs but should not be trusted; MD5 collisions are decades old.',
+		body: 'OpenSSH prints host keys as "SHA256:&lt;base64 hash&gt;" — the same format this demo uses. The older "MD5:aa:bb:cc:…" colon-hex form is still around in legacy docs but should not be trusted; MD5 collisions are decades old.',
 	},
 	{
 		title: 'Host key types (ed25519, ecdsa, rsa)',
@@ -371,6 +371,6 @@ export const REAL_WORLD: RealWorldCard[] = [
 	},
 	{
 		title: 'StrictHostKeyChecking modes',
-		body: 'OpenSSH lets you tune the TOFU policy: "yes" refuses any unknown key, "ask" (default) prompts, "accept-new" auto-pins on first contact but still rejects changes, "no" auto-pins new hosts but warns and permits restricted continuation on changed keys while retaining the old pin. Password/interactive authentication and forwarding restrictions are modeled here; those SSH layers are not implemented. The accept-new mode is the honest TOFU default for automation.',
+		body: 'OpenSSH lets you tune the TOFU policy: "yes" refuses any unknown key, "ask" (default) prompts, "accept-new" auto-pins on first contact but still rejects changes, "no" auto-pins new hosts but warns and permits restricted continuation on changed keys while retaining the old pin. OpenSSH then also switches off password and keyboard-interactive login and forwarding. This demo only lists them as disabled, because it has none of those layers. The accept-new mode is the honest TOFU default for automation.',
 	},
 ];

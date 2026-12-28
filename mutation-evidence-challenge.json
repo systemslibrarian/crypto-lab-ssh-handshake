@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-28T00:44:56.306Z",
+  "recordedAt": "2026-12-28T18:18:05.482Z",
   "testFile": "src/challenge",
   "sourceSha256": "b22aaef95baec473c79b31d55fb027cb663b7de1d4e52a69a1bd604480757805",
-  "baselineArtifactSha256": "dd1782b4d3bb17cbedc6107b0fd7e4002418c31569dabb82efe63f86c7b3ce71",
-  "restoredArtifactSha256": "dd1782b4d3bb17cbedc6107b0fd7e4002418c31569dabb82efe63f86c7b3ce71",
+  "baselineArtifactSha256": "64ae49f1afdae1122e57cbe2e42c9affce1985c4b44ac36807c157e3729f36c6",
+  "restoredArtifactSha256": "64ae49f1afdae1122e57cbe2e42c9affce1985c4b44ac36807c157e3729f36c6",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "1f34970dcc10ef8cab5258a3dc2e89360a43789df9a6771d480034ef27bab8bd",
+      "artifactSha256": "175c659ef88f83cd1690293afc3465f5b2c60f8a9684043bc533e2619baf13b8",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/what-does-the-client-do.ts",
-      "artifactSha256": "c77ee68af72426e896ab2e359f795d2c62a24ec5397429ee52da05bbb63334e6",
+      "artifactSha256": "fba1a3dc98f8141e879aa41994f13fbca15dd127b5921af333b88c5879f14096",
       "failedTest": "is won in fresh games by following the pin, and never by trusting every first contact"
     },
     {
       "name": "a removed pin stays in known_hosts",
       "file": "src/challenge/what-does-the-client-do.ts",
-      "artifactSha256": "b1b27c12c79c54301d9ee4f16adeec77aabe3bb9e9fedc6bf96cd2cdfc818d9e",
+      "artifactSha256": "85c48085cd6e452785b8ef76cf410e99c85fe11d9d4aa9a0ea9c3e8cd2774a08",
       "failedTest": "reproduces every history that was worked out by hand, with real handshakes"
     },
     {
       "name": "the new key is not published after a rotation",
       "file": "src/challenge/what-does-the-client-do.ts",
-      "artifactSha256": "65eb28bea21ba2df760b99161a282b88e6181fdbf265e376142fae10e83b392c",
+      "artifactSha256": "d2c2ebaf25d79805fbe39e595231d67086dd9fe0aa9628f4de6a3e937fa670a7",
       "failedTest": "reproduces every history that was worked out by hand, with real handshakes"
     },
     {
       "name": "a restricted connection counts as refused",
       "file": "src/challenge/what-does-the-client-do.ts",
-      "artifactSha256": "8b7a21833c634283dab6938eb5c58bf5c2b71be325f525d4d52e7fa7d9c039e8",
+      "artifactSha256": "8140285c3fe814e341496b158d20581df9039b4dc360573215945adef1b94938",
       "failedTest": "reproduces every history that was worked out by hand, with real handshakes"
     }
   ],
