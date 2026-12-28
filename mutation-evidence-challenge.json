@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T00:44:56.306Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "b22aaef95baec473c79b31d55fb027cb663b7de1d4e52a69a1bd604480757805",
+  "baselineArtifactSha256": "dd1782b4d3bb17cbedc6107b0fd7e4002418c31569dabb82efe63f86c7b3ce71",
+  "restoredArtifactSha256": "dd1782b4d3bb17cbedc6107b0fd7e4002418c31569dabb82efe63f86c7b3ce71",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "1f34970dcc10ef8cab5258a3dc2e89360a43789df9a6771d480034ef27bab8bd",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/what-does-the-client-do.ts",
+      "artifactSha256": "c77ee68af72426e896ab2e359f795d2c62a24ec5397429ee52da05bbb63334e6",
+      "failedTest": "is won in fresh games by following the pin, and never by trusting every first contact"
+    },
+    {
+      "name": "a removed pin stays in known_hosts",
+      "file": "src/challenge/what-does-the-client-do.ts",
+      "artifactSha256": "b1b27c12c79c54301d9ee4f16adeec77aabe3bb9e9fedc6bf96cd2cdfc818d9e",
+      "failedTest": "reproduces every history that was worked out by hand, with real handshakes"
+    },
+    {
+      "name": "the new key is not published after a rotation",
+      "file": "src/challenge/what-does-the-client-do.ts",
+      "artifactSha256": "65eb28bea21ba2df760b99161a282b88e6181fdbf265e376142fae10e83b392c",
+      "failedTest": "reproduces every history that was worked out by hand, with real handshakes"
+    },
+    {
+      "name": "a restricted connection counts as refused",
+      "file": "src/challenge/what-does-the-client-do.ts",
+      "artifactSha256": "8b7a21833c634283dab6938eb5c58bf5c2b71be325f525d4d52e7fa7d9c039e8",
+      "failedTest": "reproduces every history that was worked out by hand, with real handshakes"
+    }
+  ],
+  "allKilled": true
+}

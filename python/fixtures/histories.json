@@ -1,0 +1,88 @@
+{
+  "about": "Histories with answers worked out by hand from src/policy.ts, ssh_config(5) and RFC 4255. The page test and the Python kit read this file.",
+  "cases": [
+    {
+      "why": "A pinned key catches the attacker. The mode no goes on with restrictions and keeps the old pin.",
+      "events": [
+        {"event": "connect", "connection": "C1", "mode": "accept-new", "network": "clean"},
+        {"event": "connect", "connection": "C2", "mode": "yes", "network": "mitm"},
+        {"event": "connect", "connection": "C3", "mode": "ask", "network": "mitm"},
+        {"event": "connect", "connection": "C4", "mode": "accept-new", "network": "mitm"},
+        {"event": "connect", "connection": "C5", "mode": "no", "network": "mitm"},
+        {"event": "connect", "connection": "C6", "mode": "no", "network": "clean"}
+      ],
+      "answers": ["connected", "refused", "refused", "refused", "restricted", "connected"]
+    },
+    {
+      "why": "First contact with the real server: only the mode yes refuses.",
+      "events": [
+        {"event": "connect", "connection": "C1", "mode": "yes", "network": "clean"},
+        {"event": "connect", "connection": "C2", "mode": "ask", "network": "clean"},
+        {"event": "remove_pin"},
+        {"event": "connect", "connection": "C3", "mode": "accept-new", "network": "clean"},
+        {"event": "remove_pin"},
+        {"event": "connect", "connection": "C4", "mode": "no", "network": "clean"}
+      ],
+      "answers": ["refused", "connected", "connected", "connected"]
+    },
+    {
+      "why": "The attacker is there at first contact and is pinned. After that the real server looks like the attack.",
+      "events": [
+        {"event": "connect", "connection": "C1", "mode": "accept-new", "network": "mitm"},
+        {"event": "connect", "connection": "C2", "mode": "yes", "network": "clean"},
+        {"event": "connect", "connection": "C3", "mode": "no", "network": "clean"},
+        {"event": "connect", "connection": "C4", "mode": "yes", "network": "mitm"},
+        {"event": "remove_pin"},
+        {"event": "connect", "connection": "C5", "mode": "ask", "network": "clean"},
+        {"event": "connect", "connection": "C6", "mode": "accept-new", "network": "mitm"}
+      ],
+      "answers": ["connected", "refused", "restricted", "connected", "connected", "refused"]
+    },
+    {
+      "why": "The SSHFP record decides in the mode ask. After the spoof it speaks for the attacker.",
+      "events": [
+        {"event": "connect", "connection": "C1", "mode": "ask", "network": "mitm"},
+        {"event": "spoof_dns"},
+        {"event": "connect", "connection": "C2", "mode": "ask", "network": "clean"},
+        {"event": "connect", "connection": "C3", "mode": "ask", "network": "mitm"},
+        {"event": "connect", "connection": "C4", "mode": "accept-new", "network": "clean"}
+      ],
+      "answers": ["refused", "refused", "connected", "refused"]
+    },
+    {
+      "why": "A rotated key looks like an attack until the old pin is removed. The mode no does not replace the pin.",
+      "events": [
+        {"event": "connect", "connection": "C1", "mode": "no", "network": "clean"},
+        {"event": "rotate_host_key"},
+        {"event": "connect", "connection": "C2", "mode": "ask", "network": "clean"},
+        {"event": "connect", "connection": "C3", "mode": "no", "network": "clean"},
+        {"event": "connect", "connection": "C4", "mode": "no", "network": "clean"},
+        {"event": "remove_pin"},
+        {"event": "connect", "connection": "C5", "mode": "ask", "network": "clean"},
+        {"event": "connect", "connection": "C6", "mode": "yes", "network": "clean"}
+      ],
+      "answers": ["connected", "refused", "restricted", "restricted", "connected", "connected"]
+    },
+    {
+      "why": "A signature that does not verify is refused in every mode, and nothing is pinned.",
+      "events": [
+        {"event": "connect", "connection": "C1", "mode": "accept-new", "network": "tampered_signature"},
+        {"event": "connect", "connection": "C2", "mode": "yes", "network": "clean"},
+        {"event": "connect", "connection": "C3", "mode": "ask", "network": "clean"},
+        {"event": "connect", "connection": "C4", "mode": "no", "network": "tampered_signature"},
+        {"event": "connect", "connection": "C5", "mode": "yes", "network": "clean"}
+      ],
+      "answers": ["refused", "refused", "connected", "refused", "connected"]
+    },
+    {
+      "why": "After a rotation the operator publishes a new record, and this also replaces a spoofed one.",
+      "events": [
+        {"event": "spoof_dns"},
+        {"event": "rotate_host_key"},
+        {"event": "connect", "connection": "C1", "mode": "ask", "network": "mitm"},
+        {"event": "connect", "connection": "C2", "mode": "ask", "network": "clean"}
+      ],
+      "answers": ["refused", "connected"]
+    }
+  ]
+}

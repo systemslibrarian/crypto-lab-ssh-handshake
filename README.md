@@ -18,7 +18,30 @@ An interactive model of the **SSH transport-layer handshake** and the **`known_h
 
 **[systemslibrarian.github.io/crypto-lab-ssh-handshake](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/)**
 
-The page walks through seven sections: starting a server; connecting with a real handshake and TOFU policy; a guided eight-scenario “break it and recover” lab; the APW and Terrapin packet-layer exhibits; a three-trust-models comparison; an “in the real world” reference; and scope/provenance. The URL accepts `?scenario=<id>` for deep links—e.g. `?scenario=mitm-after`.
+The page walks through seven sections and a Python Challenge: starting a server; connecting with a real handshake and TOFU policy; a guided eight-scenario “break it and recover” lab; the APW and Terrapin packet-layer exhibits; a three-trust-models comparison; an “in the real world” reference; and scope/provenance. The URL accepts `?scenario=<id>` for deep links—e.g. `?scenario=mitm-after`.
+
+## Challenge: What Does the Client Do?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-ssh-handshake/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
+
+| The program receives | It must return |
+| --- | --- |
+| the history of one laptop: six connections with their `StrictHostKeyChecking` mode and the network they go through, and the rotations, DNS changes and removed pins between them | a list of six words: `connected`, `restricted` or `refused` |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then does every handshake with the client, the policy and the SSHFP code of the exhibits, and keeps one `known_hosts` file for the whole history.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It follows which key is pinned, also when this is the key of the attacker. |
+| The starter, which answers `connected` for everything | none | In every game at least one connection is refused and one is restricted. |
+| A program that thinks the pinned key is always the key of the real server | none | In every game this belief gives at least one wrong answer. |
+| The best fixed list of words | about 1 in 100 or fewer | There are 214 possible lists. In 6,000 draws the most common one came 45 times. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The user in the game trusts an unsigned SSHFP record, as in the lab's own DNS exhibit. The result is about the modes and records of this lab, not about a real deployment.
+
+The rules of the game are in `src/challenge/what-does-the-client-do.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `ssh-handshake-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Python's standard library has neither X25519 nor Ed25519, so the kit uses a textbook Diffie-Hellman exchange and a small Schnorr signature. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -89,6 +112,13 @@ before running the mutation script; it refuses to mutate uncommitted source.
 The deployment workflow runs this gate after the full browser suite and before
 uploading the restored production bundle.
 
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
+
 ## Exhibits
 
 1. **Start the server** generates a real host keypair in your browser and shows its `SHA256:` fingerprint. The two second-order trust-bootstrap mechanisms—SSHFP with a DNSSEC toggle and an OpenSSH host CA—live behind an optional progressive-disclosure gate so plain TOFU lands first.
@@ -98,6 +128,7 @@ uploading the restored production bundle.
 5. **Three trust models** compares hierarchical PKI, Web of Trust, and SSH TOFU, with first-contact callouts linking to the sibling demos.
 6. **In the real world** documents `~/.ssh/known_hosts`, `SHA256:` fingerprints, host key types, SSHFP, certificate-based SSH, and `StrictHostKeyChecking` modes.
 7. **Scope & provenance** states the exact model boundaries and links the RFCs, drafts, primary attack papers, published-vector sources, OpenSSH protocol notes, and relevant man pages.
+8. **Challenge** asks for a Python program that predicts what the client does at six connections in a row, and checks it with the lab's own client.
 
 The URL accepts `?scenario=<id>` for deep links — e.g. `?scenario=mitm-after` auto-starts the server, pins the legitimate host once, then triggers the MITM-after-pinning scenario.
 

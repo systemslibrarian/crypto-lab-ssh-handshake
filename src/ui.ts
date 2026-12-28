@@ -109,6 +109,7 @@ function renderHero(): HTMLElement {
 // ---------- Exhibit strip ---------------------------------------------------
 
 // The fleet's jump menu: one numbered cell per section, in page order. The
+// Challenge stands in index.html, after <main>. The
 // numbers are aria-hidden so each link is named by its section title alone.
 const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
 	{ id: 'setup', title: 'Start the server' },
@@ -118,6 +119,7 @@ const EXHIBITS: ReadonlyArray<{ id: string; title: string }> = [
 	{ id: 'models', title: 'Three trust models' },
 	{ id: 'realworld', title: 'In the real world' },
 	{ id: 'scope', title: 'Scope &amp; provenance' },
+	{ id: 'challenge', title: 'Challenge' },
 ];
 
 function renderExhibitStrip(): HTMLElement {

@@ -3,6 +3,7 @@ import { appendDeploymentContext } from './deployment-context.ts';
 import './extra.css';
 import { SshClient, SshServer, makeMitm } from './engine.ts';
 import { mountApp } from './ui.ts';
+import { mountSshHandshakeChallenge } from './student-challenge.ts';
 
 // Dev-only self-test. Verifies the two headline behaviors: first connect to a
 // fresh server succeeds and pins (TOFU), and a subsequent connect through a
@@ -32,6 +33,7 @@ if (import.meta.env.DEV) {
 }
 
 mountApp(document.querySelector<HTMLDivElement>('#app')!);
+mountSshHandshakeChallenge(document.querySelector<HTMLElement>('#challenge')!);
 appendDeploymentContext();
 
 (function initThemeToggle() {
